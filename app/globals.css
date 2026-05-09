@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F8F9FA;
+    --bg-card: #F8F9FA;
+    --text-primary: #1A1A2E;
+    --text-secondary: #6B7280;
+    --text-tertiary: #9CA3AF;
+    --border-color: #E5E7EB;
+    --nav-bg: rgba(255, 255, 255, 0.85);
+  }
+  .dark {
+    --bg-primary: #0A0A0F;
+    --bg-secondary: #111118;
+    --bg-card: #14141F;
+    --text-primary: #E8E8EC;
+    --text-secondary: #9CA3B0;
+    --text-tertiary: #6B7280;
+    --border-color: #1F1F2A;
+    --nav-bg: rgba(10, 10, 15, 0.85);
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background 0.5s ease, color 0.5s ease;
+  }
+  ::selection {
+    background: #1E3A8A;
+    color: white;
+  }
+  .dark ::selection {
+    background: #6D28D9;
+    color: white;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-[1100px] mx-auto px-6;
+  }
+  .section-padding {
+    @apply py-[120px] md:py-[100px] py-[80px];
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#1E3A8A] via-[#4F46E5] to-[#6D28D9];
+  }
+  .card-hover {
+    @apply transition-all duration-[0.4s] ease-out;
+  }
+  .card-hover:hover {
+    @apply -translate-y-[6px] shadow-[0_10px_40px_rgba(0,0,0,0.12)];
+  }
+  .dark .card-hover:hover {
+    @apply shadow-[0_10px_40px_rgba(0,0,0,0.5)];
+  }
+}
+
+@layer utilities {
+  .bg-primary { background: var(--bg-primary); }
+  .bg-secondary { background: var(--bg-secondary); }
+  .bg-card { background: var(--bg-card); }
+  .text-secondary-custom { color: var(--text-secondary); }
+  .text-tertiary-custom { color: var(--text-tertiary); }
+  .border-custom { border-color: var(--border-color); }
+}
